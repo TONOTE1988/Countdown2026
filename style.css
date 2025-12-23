@@ -1,0 +1,238 @@
+/* リセット */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background-color: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+/* タイトル */
+.title {
+    font-size: 2.5rem;
+    font-weight: normal;
+    margin-bottom: 3rem;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* カウントダウン表示 */
+.countdown-display {
+    font-size: 8rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 3rem;
+    color: #00ff00;
+    text-shadow: 
+        0 0 10px #00ff00,
+        0 0 20px #00ff00,
+        0 0 40px #00ff00;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.time-segment {
+    display: inline-block;
+    min-width: 1.5em;
+    background-color: rgba(0, 255, 0, 0.1);
+    border: 2px solid #00ff00;
+    border-radius: 8px;
+    padding: 0.1em 0.2em;
+    text-align: center;
+}
+
+.unit-label {
+    font-size: 0.3em;
+    color: #888888;
+    font-weight: normal;
+    text-shadow: none;
+}
+
+.separator {
+    font-size: 1em;
+    color: #00ff00;
+    margin: 0 0.2em;
+}
+
+/* 時間ラベル（削除予定） */
+.time-labels {
+    display: none;
+}
+
+/* 質問エリア */
+.question-area {
+    margin: 3rem 0;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.question-text {
+    font-size: 1.8rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    min-height: 3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.next-question-info {
+    font-size: 1rem;
+    color: #888888;
+}
+
+/* コントロール */
+.controls {
+    margin: 2rem 0;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.controls button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.controls button:active {
+    transform: translateY(0);
+}
+
+.controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 新年メッセージ */
+.new-year-message {
+    display: none;
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 
+        0 0 10px #ffd700,
+        0 0 20px #ffd700,
+        0 0 40px #ffd700;
+    animation: pulse 2s infinite;
+    margin-top: 2rem;
+}
+
+.new-year-message.show {
+    display: block;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+    
+    .countdown-display {
+        font-size: 4rem;
+        gap: 0.3rem;
+    }
+    
+    .unit-label {
+        font-size: 0.25em;
+    }
+    
+    .separator {
+        margin: 0 0.1em;
+    }
+    
+    .question-text {
+        font-size: 1.4rem;
+    }
+    
+    .new-year-message {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-display {
+        font-size: 2.5rem;
+        gap: 0.2rem;
+        flex-wrap: wrap;
+    }
+    
+    .time-unit {
+        gap: 0.2rem;
+    }
+    
+    .unit-label {
+        font-size: 0.3em;
+    }
+    
+    .separator {
+        display: none;
+    }
+    
+    .title {
+        font-size: 1.4rem;
+    }
+    
+    .question-text {
+        font-size: 1.2rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .controls button {
+        width: 200px;
+    }
+}
